@@ -1,0 +1,110 @@
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+
+<body>
+
+    <!-- Application Header -->
+    <header class="header">
+        <div class="logo">
+            <h1>Classic Kanban</h1>
+            <p>Manage your tasks efficiently</p>
+        </div>
+
+        <!-- Add Task Form -->
+        <form class="task-form">
+            <input 
+                type="text" 
+                placeholder="Enter a new task..."
+            >
+
+            <select>
+                <option value="low">Low Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+
+            <button type="button">+ Add Task</button>
+        </form>
+    </header>
+
+    <!-- Main Kanban Board -->
+    <main class="board">
+
+        <!-- TO DO COLUMN -->
+        <section class="column">
+            <div class="column-header">
+                <h2>To Do</h2>
+                <span class="task-count">3</span>
+            </div>
+
+            <article class="task-card">
+                <h3>Design Website Homepage</h3>
+                <p class="priority high">High Priority</p>
+                <p class="due-date">Due: 30 Dec 2026</p>
+            </article>
+
+            <article class="task-card">
+                <h3>Prepare Project Proposal</h3>
+                <p class="priority medium">Medium Priority</p>
+                <p class="due-date">Due: 02 Jan 2027</p>
+            </article>
+
+            <article class="task-card">
+                <h3>Research New Technologies</h3>
+                <p class="priority low">Low Priority</p>
+                <p class="due-date">Due: 05 Jan 2027</p>
+            </article>
+        </section>
+
+        <!-- IN PROGRESS COLUMN -->
+        <section class="column">
+            <div class="column-header">
+                <h2>In Progress</h2>
+                <span class="task-count">2</span>
+            </div>
+
+            <article class="task-card">
+                <h3>Develop Login System</h3>
+                <p class="priority high">High Priority</p>
+                <p class="due-date">Due: 31 Dec 2026</p>
+            </article>
+
+            <article class="task-card">
+                <h3>Build Dashboard Interface</h3>
+                <p class="priority medium">Medium Priority</p>
+                <p class="due-date">Due: 03 Jan 2027</p>
+            </article>
+        </section>
+
+        <!-- DONE COLUMN -->
+        <section class="column">
+            <div class="column-header">
+                <h2>Done</h2>
+                <span class="task-count">1</span>
+            </div>
+
+            <article class="task-card">
+                <h3>Create Project Structure</h3>
+                <p class="priority low">Low Priority</p>
+                <p class="due-date">Completed: 27 Dec 2026</p>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Classic Technologies. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

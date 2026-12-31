@@ -1,0 +1,225 @@
+/* =====================================
+   CLASSIC KANBAN BOARD
+   CSS3 STYLESHEET
+   ===================================== */
+
+/* 1. CSS VARIABLES */
+:root {
+    --primary: #2563eb;
+    --background: #f1f5f9;
+    --column-background: #e2e8f0;
+    --white: #ffffff;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+
+    /* Priority colours */
+    --high-bg: #fee2e2;
+    --high-text: #dc2626;
+
+    --medium-bg: #fef3c7;
+    --medium-text: #d97706;
+
+    --low-bg: #dcfce7;
+    --low-text: #16a34a;
+}
+
+/* 2. RESET DEFAULT STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. BODY */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* 4. HEADER */
+.header {
+    background: var(--white);
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 26px;
+}
+
+.logo p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* 5. ADD TASK FORM */
+.task-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-form input,
+.task-form select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.task-form input:focus,
+.task-form select:focus {
+    border-color: var(--primary);
+}
+
+.task-form button {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.task-form button:hover {
+    background: #1d4ed8;
+}
+
+/* 6. KANBAN BOARD */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 35px 5%;
+    align-items: start;
+}
+
+/* 7. BOARD COLUMNS */
+.column {
+    background: var(--column-background);
+    padding: 18px;
+    border-radius: 10px;
+    min-height: 400px;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.column-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.task-count {
+    background: var(--white);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 8. TASK CARDS */
+.task-card {
+    background: var(--white);
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+}
+
+.task-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* 9. PRIORITY LABELS */
+.priority {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.priority.high {
+    background: var(--high-bg);
+    color: var(--high-text);
+}
+
+.priority.medium {
+    background: var(--medium-bg);
+    color: var(--medium-text);
+}
+
+.priority.low {
+    background: var(--low-bg);
+    color: var(--low-text);
+}
+
+/* 10. DUE DATE */
+.due-date {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+/* 11. FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+/* 12. TABLET RESPONSIVENESS */
+@media (max-width: 900px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 13. MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-form {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .task-form input,
+    .task-form select,
+    .task-form button {
+        width: 100%;
+    }
+
+    .board {
+        padding: 20px 4%;
+        gap: 15px;
+    }
+}
